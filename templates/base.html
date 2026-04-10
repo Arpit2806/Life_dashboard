@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Dashboard 🚀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🚀</span>
+      <span class="logo-text">LifeOS</span>
+    </div>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+  </div>
+
+  <div class="sidebar-user" id="sidebar-user">
+    <div class="user-avatar" id="user-avatar">C</div>
+    <div class="user-info">
+      <div class="user-name" id="user-name">Champion</div>
+      <div class="user-level" id="user-level">🌱 Beginner</div>
+    </div>
+  </div>
+
+  <div class="xp-section">
+    <div class="xp-row">
+      <span class="xp-label">⚡ XP</span>
+      <span class="xp-value" id="sidebar-xp">0</span>
+    </div>
+    <div class="xp-bar-bg">
+      <div class="xp-bar-fill" id="xp-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="sidebar-stats">
+    <div class="stat-pill">
+      <span class="stat-icon">🔥</span>
+      <span id="sidebar-streak">0</span><span class="stat-unit">d streak</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-icon">✅</span>
+      <span id="sidebar-done">0</span><span class="stat-unit"> habits</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="/home"      class="nav-item" data-page="home">      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+    <a href="/checklist" class="nav-item" data-page="checklist"> <span class="nav-icon">✅</span><span class="nav-label">Daily Checklist</span></a>
+    <a href="/weekly"    class="nav-item" data-page="weekly">    <span class="nav-icon">📅</span><span class="nav-label">Weekly Targets</span></a>
+    <a href="/monthly"   class="nav-item" data-page="monthly">   <span class="nav-icon">📆</span><span class="nav-label">Monthly View</span></a>
+    <a href="/challenge" class="nav-item" data-page="challenge"> <span class="nav-icon">🔥</span><span class="nav-label">21-Day Challenge</span></a>
+    <a href="/reminders" class="nav-item" data-page="reminders"> <span class="nav-icon">⏰</span><span class="nav-label">Reminders</span></a>
+    <a href="/analytics" class="nav-item" data-page="analytics"> <span class="nav-icon">📊</span><span class="nav-label">Analytics</span></a>
+    <a href="/finance"   class="nav-item" data-page="finance">   <span class="nav-icon">💰</span><span class="nav-label">Finance & Goals</span></a>
+    <a href="/settings"  class="nav-item" data-page="settings">  <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a>
+  </nav>
+
+  <div class="sidebar-date" id="sidebar-date"></div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="main-content">
+  <div id="page-home"      class="page"></div>
+  <div id="page-checklist" class="page"></div>
+  <div id="page-weekly"    class="page"></div>
+  <div id="page-monthly"   class="page"></div>
+  <div id="page-challenge" class="page"></div>
+  <div id="page-reminders" class="page"></div>
+  <div id="page-analytics" class="page"></div>
+  <div id="page-finance"   class="page"></div>
+  <div id="page-settings"  class="page"></div>
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none"></canvas>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/pages.js"></script>
+<script>
+  const CURRENT_PAGE = "{{ page }}";
+  init(CURRENT_PAGE);
+</script>
+</body>
+</html>
